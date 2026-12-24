@@ -355,7 +355,7 @@ export default function GaiconDashboard() {
 
                     { value: '1h', label: '1 giờ' },
 
-                    { value: '6h', label: '6 giờ' },
+                    // { value: '6h', label: '6 giờ' },
 
                     { value: '1d', label: '1 ngày' },
                 ].map((item) => (
