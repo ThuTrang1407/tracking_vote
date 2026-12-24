@@ -296,7 +296,7 @@ export default function GaiconDashboard() {
                         letterSpacing: 1,
                     }}
                 >
-                    DASHBOARD
+                    MARIE CLAIRE VIETNAM STAR AWARDS
                 </h2>
             </div>
 
@@ -343,7 +343,7 @@ export default function GaiconDashboard() {
                 >
                     {awards.map((award) => (
                         <option key={award.award_id} value={award.award_id}>
-                            {award.name}
+                            {award.award_id === 'EVENT_HIGJh' ? 'Social Star of the Year' : award.name}
                         </option>
                     ))}
                 </select>
@@ -456,17 +456,17 @@ export default function GaiconDashboard() {
                                     Candidate
                                 </th>
 
-                                <th
-                                    style={{
-                                        padding: '14px 18px',
-
-                                        minWidth: 110,
-
-                                        borderBottom: '1px solid #5b2a7d',
-                                    }}
-                                >
-                                    Live
-                                </th>
+                                {/*
+                                    <th
+                                        style={{
+                                            padding: '14px 18px',
+                                            minWidth: 110,
+                                            borderBottom: '1px solid #5b2a7d',
+                                        }}
+                                    >
+                                        Live
+                                    </th>
+                                    */}
 
                                 {columns.map((column) => {
                                     const formatted = formatDateTime(column)
@@ -543,19 +543,18 @@ export default function GaiconDashboard() {
 
                                     {/* LIVE */}
 
-                                    <td
-                                        style={{
-                                            padding: '10px 14px',
-
-                                            fontWeight: 800,
-
-                                            color: '#d8b4fe',
-
-                                            borderBottom: '1px solid #2c2035',
-                                        }}
-                                    >
-                                        {liveMap[candidate.id]?.toLocaleString() ?? '-'}
-                                    </td>
+                                    {/*
+                                        <td
+                                            style={{
+                                                padding: '10px 14px',
+                                                fontWeight: 800,
+                                                color: '#d8b4fe',
+                                                borderBottom: '1px solid #2c2035',
+                                            }}
+                                        >
+                                            {liveMap[candidate.id]?.toLocaleString() ?? '-'}
+                                        </td>
+                                        */}
 
                                     {/* SNAPSHOTS */}
 
@@ -690,7 +689,7 @@ export default function GaiconDashboard() {
 
             {/* FOOTER */}
 
-            <footer
+            {/* <footer
                 style={{
                     width: '100%',
 
@@ -732,7 +731,7 @@ export default function GaiconDashboard() {
                 >
                     From Wolfies 💜
                 </div>
-            </footer>
+            </footer> */}
         </div>
     )
 }
