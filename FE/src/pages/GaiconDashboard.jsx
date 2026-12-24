@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { getTimeline } from '../services/snapshot.service'
 
-import { getAwards, getCandidates } from '../services/candidate.service'
+// import { getAwards, getCandidates } from '../services/candidate.service'
+
+import { getAwards, getCandidates, getRealtimeCandidates } from '../services/candidate.service'
 
 export default function GaiconDashboard() {
     const [awards, setAwards] = useState([])
@@ -81,11 +83,13 @@ export default function GaiconDashboard() {
         if (!selectedAward) return
 
         try {
-            const data = await getCandidates(selectedAward)
-
+            const data = await getRealtimeCandidates()
             setLiveCandidates(Array.isArray(data) ? data : [])
         } catch (err) {
             console.error('LIVE ERROR:', err)
+            console.error('ERROR NAME:', err?.name)
+            console.error('ERROR MESSAGE:', err?.message)
+            console.error('ERROR CONTEXT:', err?.context)
         }
     }
     // =========================
@@ -137,16 +141,17 @@ export default function GaiconDashboard() {
     // =========================
 
     // LIVE REFRESH EVERY 30 SEC// =========================
+    // LIVE REFRESH EVERY 60 SEC
     useEffect(() => {
         if (!selectedAward) return
 
         loadLive()
 
-        const timer = setInterval(() => {
+        const timer = window.setInterval(() => {
             loadLive()
-        }, 30 * 1000)
+        }, 60 * 1000)
 
-        return () => clearInterval(timer)
+        return () => window.clearInterval(timer)
     }, [selectedAward])
     // =========================
 
@@ -456,17 +461,18 @@ export default function GaiconDashboard() {
                                     Candidate
                                 </th>
 
-                                {/*
-                                    <th
-                                        style={{
-                                            padding: '14px 18px',
-                                            minWidth: 110,
-                                            borderBottom: '1px solid #5b2a7d',
-                                        }}
-                                    >
-                                        Live
-                                    </th>
-                                    */}
+                                <th
+                                    style={{
+                                        padding: '14px 18px',
+                                        minWidth: 110,
+                                        borderBottom: '1px solid #5b2a7d',
+                                    }}
+                                >
+                                    <span className="live-indicator">
+                                        <span className="live-dot"></span>
+                                        LIVE
+                                    </span>
+                                </th>
 
                                 {columns.map((column) => {
                                     const formatted = formatDateTime(column)
@@ -543,18 +549,16 @@ export default function GaiconDashboard() {
 
                                     {/* LIVE */}
 
-                                    {/*
-                                        <td
-                                            style={{
-                                                padding: '10px 14px',
-                                                fontWeight: 800,
-                                                color: '#d8b4fe',
-                                                borderBottom: '1px solid #2c2035',
-                                            }}
-                                        >
-                                            {liveMap[candidate.id]?.toLocaleString() ?? '-'}
-                                        </td>
-                                        */}
+                                    <td
+                                        style={{
+                                            padding: '10px 14px',
+                                            fontWeight: 800,
+                                            color: '#d8b4fe',
+                                            borderBottom: '1px solid #2c2035',
+                                        }}
+                                    >
+                                        {liveMap[candidate.id]?.toLocaleString() ?? '-'}
+                                    </td>
 
                                     {/* SNAPSHOTS */}
 

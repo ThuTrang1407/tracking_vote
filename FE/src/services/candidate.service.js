@@ -31,3 +31,23 @@ export const getCandidates = async (awardId) => {
         voteCount: item.vote_count,
     }))
 }
+
+export const getRealtimeCandidates = async () => {
+  const { data, error } = await supabase.functions.invoke(
+    'fetch-wechoice-realtime',
+    {
+      method: 'POST',
+    }
+  )
+
+  console.log('REALTIME RESPONSE:', data)
+  console.log('REALTIME ERROR:', error)
+
+  if (error) throw error
+
+  if (!data?.success) {
+    throw new Error(data?.error || 'Failed to fetch realtime data')
+  }
+
+  return data.candidates || []
+}
