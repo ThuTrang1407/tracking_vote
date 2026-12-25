@@ -32,5 +32,6 @@ export const getTimeline = async (
         voteCount: item.vote_count,
         snapshotTime: item.snapshot_time,
         bucketTime: item.bucket_time,
+        voteChange: item.vote_change,
     }))
 }

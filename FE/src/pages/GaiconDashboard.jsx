@@ -215,7 +215,10 @@ export default function GaiconDashboard() {
                 map[candidateId] = {}
             }
 
-            map[candidateId][time] = snapshot.voteCount
+            map[candidateId][time] = {
+                voteCount: snapshot.voteCount,
+                voteChange: snapshot.voteChange,
+            }
         })
 
         return map
@@ -488,27 +491,42 @@ export default function GaiconDashboard() {
                                                 borderBottom: '1px solid #5b2a7d',
                                             }}
                                         >
-                                            <div
-                                                style={{
-                                                    fontSize: 15,
+                                            {/* Filter "1 ngày": mốc giờ luôn là 00:00, không có ý nghĩa nên chỉ hiện ngày. */}
+                                            {interval === '1d' ? (
+                                                <div
+                                                    style={{
+                                                        fontSize: 15,
 
-                                                    fontWeight: 800,
-                                                }}
-                                            >
-                                                {formatted.time}
-                                            </div>
+                                                        fontWeight: 800,
+                                                    }}
+                                                >
+                                                    {formatted.date}
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <div
+                                                        style={{
+                                                            fontSize: 15,
 
-                                            <div
-                                                style={{
-                                                    fontSize: 11,
+                                                            fontWeight: 800,
+                                                        }}
+                                                    >
+                                                        {formatted.time}
+                                                    </div>
 
-                                                    opacity: 0.65,
+                                                    <div
+                                                        style={{
+                                                            fontSize: 11,
 
-                                                    marginTop: 3,
-                                                }}
-                                            >
-                                                {formatted.date}
-                                            </div>
+                                                            opacity: 0.65,
+
+                                                            marginTop: 3,
+                                                        }}
+                                                    >
+                                                        {formatted.date}
+                                                    </div>
+                                                </>
+                                            )}
                                         </th>
                                     )
                                 })}
@@ -563,16 +581,28 @@ export default function GaiconDashboard() {
                                     {/* SNAPSHOTS */}
 
                                     {columns.map((column, index) => {
-                                        const current = tableData[candidate.id]?.[column]
-                                        // Lấy snapshot trước đó theo thứ tự thời gian
-                                        const previousColumn = allColumns[index + 1]
+                                        const cell = tableData[candidate.id]?.[column]
 
-                                        const previous = previousColumn ? tableData[candidate.id]?.[previousColumn] : null
+                                        const current = cell?.voteCount
+
+                                        // "1 ngày": số luôn là gần đúng (lấy từ snapshot gần mốc 00:00 nhất, không đúng y hệt 00:00:00) → đánh dấu "~".
+                                        const isOngoingDay = interval === '1d'
 
                                         let change = '-'
 
-                                        if (current != null && previous != null) {
-                                            change = current - previous
+                                        if (interval === '1d') {
+                                            // Tính sẵn từ SQL (so với snapshot gần nhất trước khi bucket bắt đầu),
+                                            // không phụ thuộc vào cột liền kề đã fetch được hay bị thiếu (gap).
+                                            change = cell?.voteChange ?? '-'
+                                        } else {
+                                            // Giữ nguyên cách tính cũ cho các filter khác (15 phút / 1 giờ).
+                                            const previousColumn = allColumns[index + 1]
+
+                                            const previous = previousColumn ? tableData[candidate.id]?.[previousColumn]?.voteCount : null
+
+                                            if (current != null && previous != null) {
+                                                change = current - previous
+                                            }
                                         }
 
                                         return (
@@ -591,7 +621,7 @@ export default function GaiconDashboard() {
                                                         fontSize: 14,
                                                     }}
                                                 >
-                                                    {current == null ? '-' : current.toLocaleString()}
+                                                    {current == null ? '-' : `${isOngoingDay ? '~' : ''}${current.toLocaleString()}`}
                                                 </div>
 
                                                 {change !== '-' && (
