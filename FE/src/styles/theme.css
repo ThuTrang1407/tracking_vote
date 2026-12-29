@@ -1,0 +1,43 @@
+/* Biến dùng chung cho toàn app (dashboard, maintenance, ...) */
+:root {
+    /* Nền */
+    --app-bg-gradient: linear-gradient(135deg, #050505 0%, #111111 65%, #2a1145 100%);
+    --app-panel-bg: rgba(15, 10, 20, 0.75);
+    --app-header-gradient: linear-gradient(135deg, #24103a 0%, #3b1760 100%);
+    --app-select-bg: #18111f;
+    --app-th-bg: #24103a;
+    --app-td-bg: #120d18;
+    --app-row-even-bg: rgba(255, 255, 255, 0.025);
+    --app-row-odd-bg: rgba(124, 58, 237, 0.06);
+    --app-disabled-bg: #241c29;
+    --app-active-btn-bg: #3b1760;
+
+    /* Chữ */
+    --app-text-color: #fff;
+
+    /* Tím - chữ / viền */
+    --app-purple-light: #d8b4fe;
+    --app-purple-mid: #c084fc;
+    --app-purple-accent: #a855f7;
+    --app-purple-deep: #7c3aed;
+    --app-border-purple: #6b21a8;
+    --app-border-strong: #5b2a7d;
+    --app-border-soft: #3b2454;
+    --app-border-subtle: #2c2035;
+
+    /* Gradient tái sử dụng */
+    --app-text-gradient: linear-gradient(135deg, #c084fc 0%, #d8b4fe 100%);
+    --app-button-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+
+    /* Trạng thái */
+    --app-color-positive: #4ade80;
+    --app-color-negative: #f87171;
+    --app-color-neutral: #9ca3af;
+    --app-color-disabled-text: #777;
+    --app-color-live: #ef4444;
+
+    /* Đổ bóng */
+    --app-shadow-active-btn: 0 4px 12px rgba(124, 58, 237, 0.45);
+    --app-shadow-inactive-btn: 0 2px 8px rgba(168, 85, 247, 0.25);
+    --app-shadow-panel: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
